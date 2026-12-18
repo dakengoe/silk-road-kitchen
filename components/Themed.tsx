@@ -13,8 +13,8 @@ type ThemeProps = {
   darkColor?: string;
 };
 
-export type TextProps = ThemeProps & DefaultText['props'];
-export type ViewProps = ThemeProps & DefaultView['props'];
+export type TextProps = ThemeProps & Parameters<typeof DefaultText>[0];
+export type ViewProps = ThemeProps & Parameters<typeof DefaultView>[0];
 
 export function useThemeColor(
   props: { light?: string; dark?: string },
